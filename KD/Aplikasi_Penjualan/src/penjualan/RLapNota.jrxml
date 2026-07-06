@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RLapNota" language="groovy" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="61c10c23-0fe3-4d9a-9536-71e25cc227df">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="id_nota" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT
+     pelanggan.`id` AS pelanggan_id,
+     pelanggan.`nmplgn` AS pelanggan_nmplgn,
+     pelanggan.`jenis` AS pelanggan_jenis,
+     pelanggan.`telepon` AS pelanggan_telepon,
+     pelanggan.`alamat` AS pelanggan_alamat,
+     nota.`id_nota` AS nota_id_nota,
+     nota.`tgl_nota` AS nota_tgl_nota,
+     nota.`id_pelanggan` AS nota_id_pelanggan,
+     nota.`id_kasir` AS nota_id_kasir,
+     nota.`total` AS nota_total,
+     detail_nota.`id_nota` AS detail_nota_id_nota,
+     detail_nota.`kd_barang` AS detail_nota_kd_barang,
+     detail_nota.`harga_beli` AS detail_nota_harga_beli,
+     detail_nota.`harga_jual` AS detail_nota_harga_jual,
+     detail_nota.`qty` AS detail_nota_qty,
+     barang.`kd_barang` AS barang_kd_barang,
+     barang.`nmbrg` AS barang_nmbrg,
+     barang.`jenis` AS barang_jenis,
+     barang.`hargabeli` AS barang_hargabeli,
+     barang.`hargajual` AS barang_hargajual,
+     kasir.`id` AS kasir_id,
+     kasir.`nmkasir` AS kasir_nmkasir,
+     kasir.`jkel` AS kasir_jkel,
+     kasir.`telepon` AS kasir_telepon,
+     kasir.`agama` AS kasir_agama,
+     kasir.`alamat` AS kasir_alamat,
+     kasir.`password` AS kasir_password
+
+FROM
+     pelanggan,
+     nota,
+     detail_nota,
+     barang,
+     kasir
+
+WHERE
+    nota.id_pelanggan = pelanggan.id
+    AND nota.id_kasir = kasir.id
+    AND nota.id_nota = detail_nota.id_nota
+    AND detail_nota.kd_barang = barang.kd_barang
+    AND nota.id_nota = $P{id_nota}]]>
+	</queryString>
+	<field name="pelanggan_id" class="java.lang.String"/>
+	<field name="pelanggan_nmplgn" class="java.lang.String"/>
+	<field name="pelanggan_jenis" class="java.lang.String"/>
+	<field name="pelanggan_telepon" class="java.lang.String"/>
+	<field name="pelanggan_alamat" class="java.lang.String"/>
+	<field name="nota_idnota" class="java.lang.String"/>
+	<field name="nota_tanggal" class="java.sql.Date"/>
+	<field name="nota_idpelanggan" class="java.lang.String"/>
+	<field name="nota_idkasir" class="java.lang.String"/>
+	<field name="nota_total" class="java.lang.Integer"/>
+	<field name="detail_nota_id" class="java.lang.Integer"/>
+	<field name="detail_nota_idnota" class="java.lang.String"/>
+	<field name="detail_nota_idbarang" class="java.lang.String"/>
+	<field name="detail_nota_hargabeli" class="java.lang.Integer"/>
+	<field name="detail_nota_hargajual" class="java.lang.Integer"/>
+	<field name="detail_nota_qty" class="java.lang.Integer"/>
+	<field name="detail_nota_total" class="java.lang.Integer"/>
+	<field name="barang_id" class="java.lang.String"/>
+	<field name="barang_nmbrg" class="java.lang.String"/>
+	<field name="barang_jenis" class="java.lang.String"/>
+	<field name="barang_hargabeli" class="java.lang.Integer"/>
+	<field name="barang_hargajual" class="java.lang.Integer"/>
+	<field name="kasir_id" class="java.lang.String"/>
+	<field name="kasir_nmkasir" class="java.lang.String"/>
+	<field name="kasir_jkel" class="java.lang.String"/>
+	<field name="kasir_telepon" class="java.lang.String"/>
+	<field name="kasir_agama" class="java.lang.String"/>
+	<field name="kasir_alamat" class="java.lang.String"/>
+	<field name="kasir_password" class="java.lang.String"/>
+	<variable name="variable1" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$V{subtotal}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="802" height="79" uuid="a99acb54-b056-4ee8-b1ff-5a8a7ed75925"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="44" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NOTA]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="121" splitType="Stretch">
+			<textField>
+				<reportElement x="166" y="32" width="100" height="20" uuid="63ca1902-5fc3-40d4-b503-b53b7faac7a2"/>
+				<textFieldExpression><![CDATA[$F{nota_idnota}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="63" width="100" height="20" uuid="17520b3e-fcf0-48ff-812a-953f8dea828d"/>
+				<textFieldExpression><![CDATA[$F{pelanggan_nmplgn}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="16" y="32" width="100" height="20" uuid="7ce11422-55cf-427c-bd29-96a9080c0eff"/>
+				<text><![CDATA[ID Nota  :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="16" y="63" width="100" height="20" uuid="9e649eef-fa6f-4c4d-97bd-e894b2bd2fe6"/>
+				<text><![CDATA[Nama Pelanggan :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="535" y="32" width="100" height="20" uuid="6d16908a-bfeb-4556-aa0c-af8b91c55b28"/>
+				<text><![CDATA[Tanggal :]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="535" y="63" width="100" height="20" uuid="4f76dd3f-ca77-4836-b4b2-94bbabc59114"/>
+				<text><![CDATA[Nama Kasir :]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="676" y="32" width="100" height="20" uuid="8ca87db0-c34d-40fd-9a72-39a555da1fa8"/>
+				<textFieldExpression><![CDATA[$F{nota_tanggal}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="676" y="63" width="100" height="20" uuid="6fae9297-1438-4565-8594-870c1e4e4197"/>
+				<textFieldExpression><![CDATA[$F{kasir_nmkasir}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="49" splitType="Stretch">
+			<staticText>
+				<reportElement x="16" y="14" width="100" height="20" forecolor="#000000" backcolor="#FFFFFF" uuid="0648f927-a253-4c62-9345-8e09905913ac"/>
+				<text><![CDATA[No]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="166" y="14" width="100" height="20" uuid="b134a178-27f6-4ab8-8d25-f0da550a5a4b"/>
+				<text><![CDATA[Nama Barang]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="354" y="14" width="100" height="20" uuid="c62d887e-497f-434c-9b5a-f20b94c3ecde"/>
+				<text><![CDATA[QYT]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="535" y="14" width="100" height="20" uuid="05234450-a586-4183-9433-c4c9445b89ca"/>
+				<text><![CDATA[Harga]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="676" y="14" width="100" height="20" uuid="2958b56d-26d7-4e1f-a3f3-9ad29bd17618"/>
+				<text><![CDATA[Total]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="92" splitType="Stretch">
+			<textField>
+				<reportElement x="16" y="35" width="100" height="20" uuid="63e27912-b322-4caa-9e38-fc0d435fcca1"/>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="535" y="35" width="100" height="20" uuid="bb06b248-e584-4574-968b-028141651c57"/>
+				<textFieldExpression><![CDATA[$F{detail_nota_hargabeli}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="166" y="35" width="100" height="20" uuid="76932d81-b789-4f06-aec0-7ebdefa7a3e3"/>
+				<textFieldExpression><![CDATA[$F{barang_nmbrg}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="354" y="35" width="100" height="20" uuid="f53b9b06-8561-45c2-a196-64bb07da2eaa"/>
+				<textFieldExpression><![CDATA[$F{detail_nota_qty}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="676" y="35" width="100" height="20" uuid="8a401be9-6f96-4c24-aade-4142d7394237"/>
+				<textFieldExpression><![CDATA[$F{isi_qty}*$F{isi_harga_j}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="39" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch">
+			<staticText>
+				<reportElement x="535" y="10" width="100" height="20" uuid="7e7b33af-afd5-410b-b630-71b1873b2b85"/>
+				<text><![CDATA[Total Belanja]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="676" y="10" width="100" height="20" uuid="d5153bfa-945f-4547-b410-2abdb530c902"/>
+				<textFieldExpression><![CDATA[$V{subtotal}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
